@@ -1,0 +1,254 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقسیم عدد اعشاری بر عدد طبیعی - ریاضی ششم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6e9;--card:#fff;--ink:#2b2a4c;--mut:#6b6a85;--p:#ff7a3d;--g:#2fb67c;--b:#3d7bff;--pp:#8a5cf6;--bad:#e5484d;--line:#2b2a4c}
+@media (prefers-color-scheme:dark){:root{--bg:#171629;--card:#232240;--ink:#f2f0ff;--mut:#aaa8c8;--line:#f2f0ff}}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}main,.card{min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;max-width:720px;width:100%;margin:0 auto;padding:8px}
+footer{text-align:center;color:var(--mut);padding:12px;font-size:14px}
+.card{background:var(--card);border-radius:20px;padding:12px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h1{font-size:30px;margin:6px 0;font-weight:900}
+h2{font-size:20px;margin:4px 0}
+.hero{text-align:center;padding:26px 14px}
+.hero .big{font-size:50px;direction:ltr;font-weight:900;color:var(--p)}
+.tag{display:inline-block;background:var(--pp);color:#fff;border-radius:99px;padding:2px 16px;font-size:15px;margin:4px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 20px;color:#fff;background:var(--b);font-weight:700;font-size:17px}
+button:active{transform:scale(.97)}button:disabled{opacity:.35}
+.menu button,.lv button{display:block;width:100%;margin:10px 0;padding:16px}
+.c1{background:var(--p)}.c2{background:var(--g)}.c3{background:var(--pp)}
+.back{background:var(--mut);padding:6px 16px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;align-items:center}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.dv{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto 1fr;direction:ltr;font-size:30px;font-weight:700;margin:10px 4px}
+.dv .a{grid-row:1/3;border-right:3px solid var(--line);padding:2px 8px 6px 2px;white-space:nowrap}
+.dv .b{border-bottom:3px solid var(--line);padding:2px 8px;color:var(--p)}
+.dv .q{align-self:start;padding:2px 8px;color:var(--g);min-height:1.9em;white-space:nowrap}
+.c{display:inline-block;width:1em;height:1.5em;text-align:center}
+.pc{width:.55em}
+.pt{background:linear-gradient(var(--p),var(--p)) center/3px 100% no-repeat}
+.bd{display:grid;direction:ltr;min-width:2.4em}
+.ln{border-top:3px solid var(--line)}
+.hi{background:#ffd54a66;border-radius:8px;color:var(--p)}
+.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:translateY(-80px) scale(1.7);opacity:0}100%{transform:none;opacity:1}}
+.stage{text-align:center;overflow-x:auto;max-width:100%}
+.step{font-size:19px;min-height:100px;text-align:center}
+.dots{color:var(--mut);font-size:14px;text-align:center}
+input{font:inherit;font-size:22px;direction:ltr;text-align:center;border:3px solid var(--b);border-radius:14px;padding:4px;background:var(--bg);color:var(--ink)}
+input.w{width:110px}
+input.sl{width:1.2em;height:1.4em;padding:0;font-size:34px;border:0;border-bottom:3px dashed var(--g);border-radius:0;background:transparent;color:var(--g);font-weight:700}
+input.ok{border-bottom:3px solid var(--g);background:#2fb67c33}input.bad{border-bottom:3px solid var(--bad);background:#e5484d33}
+.ok-t{color:var(--g);font-weight:700}.no-t{color:var(--bad);font-weight:700}
+.scr{display:flex;flex-direction:column;height:calc(100vh - 16px);height:calc(100dvh - 16px);gap:6px}
+.scr .card{flex:1;display:flex;flex-direction:column;min-height:0;margin:0;padding:8px}
+.scr .stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;position:relative}
+.scr .step{min-height:0;font-size:16px;line-height:1.7;margin:2px 0}
+.scr h2{font-size:14px;margin:0}.scr .dots{font-size:12px}.scr .q-big{font-size:20px}
+.scr button{padding:8px 14px;font-size:15px}.scr .row{margin-top:4px}
+body.fx footer{display:none}
+.q-big{font-size:28px;text-align:center}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer>طراح: سارا اقدامی مقدم</footer>
+<script>
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace(/\./g,'/');
+const m=s=>`<span class="m">${fa(s)}</span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+function fmt(n,p){let s=String(n).padStart(p+1,'0');if(p>0){s=s.slice(0,-p)+'.'+s.slice(-p);s=s.replace(/0+$/,'').replace(/\.$/,'')}return s}
+const dg=a=>a.replace('.','');
+const decs=a=>a.includes('.')?a.split('.')[1].length:0;
+function sh(a,dp){let [i,f='']=a.split('.');f=f.padEnd(dp,'0');i=(i+f.slice(0,dp)).replace(/^0+(?=\d)/,'');f=f.slice(dp);return f?i+'.'+f:i}
+function calc(a2,D){let r=0;const out=dg(a2).split('').map(c=>{const x=+c,cur=r*10+x,qd=Math.floor(cur/D);r=cur%D;return{x,cur,qd,r}});return{out,r,E:out.map(o=>o.qd).join('')}}
+function qs(E,a2){let k=a2.includes('.')?a2.indexOf('.'):E.length;let i=E.slice(0,k).replace(/^0+(?=\d)/,''),f=E.slice(k);return f?i+'.'+f:i}
+
+function dvHTML(A,Dd,q){return`<span class="dv"><span class="a">${A}</span><span class="b">${fa(Dd)}</span><span class="q">${q}</span></span>`}
+function quot(a2,E,k,pop){if(k<0)return'';let j=0;return a2.split('').map(c=>{if(c==='.')return'<span class="c pc">/</span>';const jj=j++;return jj<k?`<span class="c${pop&&jj==k-1?' pop':''}">${fa(E[jj])}</span>`:'<span class="c">-</span>'}).join('')}
+function board(a2,S,o={}){
+ const ch=a2.split(''),pos=[];ch.forEach((c,ci)=>{if(c!=='.')pos.push(ci)});
+ const hiAt=(row,j)=>S.hi&&S.hi.row===row&&j>=S.hi.from&&j<=S.hi.to;
+ const hasPt=ch.includes('.');
+ let h=`<div class="bd" style="grid-template-columns:1em ${ch.map(c=>c==='.'?'.55em':'1em').join(' ')}"><span class="c"></span>`,j=0;
+ h+=ch.map(c=>{if(c==='.')return'<span class="c pc">/</span>';const t=`<span class="c${hiAt(-1,j)?' hi':''}">${fa(c)}</span>`;j++;return t}).join('');
+ S.rows.forEach((R,ri)=>{
+  const hide=o.hideRem&&ri==S.rows.length-1&&R.rem;let jj=0;
+  h+=`<span class="c">${R.minus?'−':''}</span>`+ch.map((c,ci)=>{
+   const ln=R.ln&&ci>=pos[R.ln[0]]&&ci<=pos[R.ln[1]]?' ln':'';
+   if(c==='.')return`<span class="c pc pt${ln}"></span>`;
+   const v=R.d[jj],hi=hiAt(ri,jj)?' hi':'';jj++;
+   return`<span class="c${ln}${hi}">${v!==undefined&&!hide?fa(v):''}</span>`}).join('');
+ });
+ if(hasPt&&S.k>=0)for(let g=S.rows.length;g<(o.minRows||0);g++)h+='<span class="c"></span>'+ch.map(c=>c==='.'?'<span class="c pc pt"></span>':'<span class="c"></span>').join('');
+ if(hasPt&&S.k>=0)h+='<span class="c" style="height:.5em"></span>'+ch.map(c=>c==='.'?'<span class="c pc pt" style="height:.5em"></span>':'<span class="c" style="height:.5em"></span>').join('');
+ return h+'</div>';
+}
+function sim(a2,D){
+ const ds=dg(a2).split('').map(Number),n=ds.length,W=ds.slice();
+ let rows=[],work=-1,start=0,r=0,prevQ=1,prevCur=0;const out=[];const cl=()=>JSON.parse(JSON.stringify(rows));
+ ds.forEach((x,i)=>{
+  const cur=r*10+x,qd=Math.floor(cur/D),nr=cur%D;
+  const A={rows:cl(),k:i+1,hi:{row:work,from:start,to:i},i,x,cur,qd,r:nr,pr:r,pc:prevCur,prevQ,D};let B=null;
+  if(qd>0){
+   const Tstr=W.slice(start).join(''),Tn=Number(Tstr),P=qd*D*Math.pow(10,n-1-i),Ps=String(P),Rs=Tn-P,Rstr=String(Rs).padStart(n-start,'0');
+   const sub={d:{},minus:true},rem={d:{},rem:true};
+   for(let t=0;t<Ps.length;t++)sub.d[n-Ps.length+t]=Ps[t];
+   for(let t=0;t<Rstr.length;t++){rem.d[start+t]=Rstr[t];W[start+t]=+Rstr[t]}
+   rem.ln=[Math.min(start,n-Ps.length),n-1];rows.push(sub,rem);
+   B={rows:cl(),k:i+1,hi:null,i,cur,qd,Tstr,Ps,Rs,Rstr,r:nr};work=rows.length-1;start=i-String(nr).length+1;
+  }
+  out.push({A,B});r=nr;prevQ=qd;prevCur=cur;
+ });
+ return out;
+}
+function qs(E,a2){let k=a2.includes('.')?a2.indexOf('.'):E.length;let i=E.slice(0,k).replace(/^0+(?=\d)/,''),f=E.slice(k);return f?i+'.'+f:i}
+const NM={3:'هزارتایی',2:'صدتایی',1:'ده‌تایی',0:'یکی','-1':'دهم','-2':'صدم','-3':'هزارم','-4':'ده‌هزارم'};
+function frames(ex,n){
+ const {a,d}=ex,dp=decs(d),a2=sh(a,dp),D=+dg(d).replace(/^0+/,''),S=sim(a2,D),N=S.length,E=S.map(s=>s.A.qd).join(''),F=[];
+ const il=a2.includes('.')?a2.indexOf('.'):a2.length,pl=i=>il-1-i,nm=i=>NM[pl(i)]||'',
+  ph=(v,i)=>pl(i)>=1?`${fa(v)} بسته‌ی ${nm(i)}`:`${fa(v)} تا ${nm(i)}`;
+ const e0={rows:[],k:-1,hi:null},FR=(S[N-1].B||S[N-1].A).rows.length,mk=(t,t2,A,Dd,snap,pop)=>({t,t2:t2||'',A,Dd,snap,pop,E,ex:n,FR});
+ F.push(mk(`<b>مثال ${fa(n)}:</b> تقسیم ${m(a+' ÷ '+d)} را می‌نویسیم.`,'',a,d,e0));
+ if(dp)F.push(mk(`مقسوم‌علیه اعشاری است؛ پس هر دو عدد را در ${m(Math.pow(10,dp))} ضرب می‌کنیم تا ممیزش برود.`,m(a+' × '+Math.pow(10,dp)+' = '+a2)+' &nbsp; '+m(d+' × '+Math.pow(10,dp)+' = '+D),a2,String(D),e0));
+ F.push(mk(`از همان ابتدا <b>دو کار</b> انجام می‌دهیم:`,`۱) به تعداد رقم‌های مقسوم (${fa(dg(a2).length)} رقم) خط تیره می‌کشیم.`+(a2.includes('.')?`<br>۲) ممیز را در خارج‌قسمت دقیقاً هم‌جای ممیز مقسوم می‌گذاریم و خط ممیز مقسوم را تا پایین تقسیم ادامه می‌دهیم.`:''),a2,String(D),{rows:[],k:0,hi:null}));
+ S.forEach(({A,B},i)=>{
+  const x=A.x;let l1;
+  if(i==0)l1=`از اولین رقم مقسوم شروع می‌کنیم: ${m(x)}`;
+  else if(A.prevQ==0)l1=`${ph(A.pc,i-1)} را باز می‌کنیم و با ${fa(x)} تا ${nm(i)} جمع می‌کنیم: ${m(A.cur)}`;
+  else if(A.pr>0)l1=`باقی‌مانده‌ی ${ph(A.pr,i-1)} را باز می‌کنیم و با ${fa(x)} تا ${nm(i)} جمع می‌کنیم: ${m(A.cur)}`;
+  else l1=`باقی‌مانده صفر است؛ رقم ${m(x)} را برمی‌داریم: ${m(A.cur)}`;
+  const l2=A.qd==0?`${ph(A.cur,i)} را نمی‌توان بین ${fa(D)} نفر تقسیم کرد؛ پس در خارج‌قسمت ${m(0)} می‌نویسیم.`:`${m(A.cur+' ÷ '+D+' = '+A.qd)} ← ${fa(A.qd)} را در خارج‌قسمت می‌نویسیم.`;
+  F.push(mk(l1,l2,a2,String(D),A,true));
+  if(B)F.push(mk(`حالا خارج‌قسمت را در مقسوم‌علیه ضرب می‌کنیم (${m(A.qd+' × '+D+' = '+A.qd*D)}) و زیر مقسوم می‌نویسیم؛ جاهای خالی را صفر می‌گذاریم. بعد منها می‌کنیم:`,`${m(B.Tstr+' − '+B.Ps+' = '+B.Rstr)}`+(i<N-1?'<br>عدد بعدی را از ابتدای حاصل منها برمی‌داریم.':''),a2,String(D),B));
+ });
+ const last=S[N-1],r=last.A.r,q=qs(E,a2),fs=last.B||last.A,P=Math.pow(10,dp),R1=fmt(r,decs(a2)),R2=fmt(r,decs(a2)+dp);
+ const fsn={rows:fs.rows,k:N,hi:null};
+ if(r>0&&dp){
+  const lr=fs.rows[fs.rows.length-1],ks=Object.keys(lr.d).map(Number);
+  F.push(mk(`تقسیم تمام شد. باقی‌مانده‌ی این تقسیم (${m(a2+' ÷ '+D)}) برابر ${m(R1)} است.`,'<b>اما این باقی‌مانده‌ی واقعی نیست!</b>',a2,String(D),{rows:fs.rows,k:N,hi:{row:fs.rows.length-1,from:Math.min(...ks),to:Math.max(...ks)}}));
+  F.push(mk(`ما هر دو عدد را در ${fa(P)} ضرب کرده بودیم؛ پس باقی‌مانده هم ${fa(P)} برابر شده است. برای باقی‌مانده‌ی واقعی، آن را بر ${fa(P)} تقسیم می‌کنیم:`,`<b>${m(R1+' ÷ '+P+' = '+R2)}</b>`,a2,String(D),fsn));
+  F.push(mk(`<b>جواب: خارج‌قسمت ${m(q)} و باقی‌مانده‌ی واقعی ${m(R2)}</b>`,`امتحان: ${m(a+' = '+d+' × '+q+' + '+R2)} ✅`,a2,String(D),fsn));
+ }else{
+  if(r>0&&last.B){const lr=fs.rows[fs.rows.length-1],ks=Object.keys(lr.d).map(Number);F.push(mk(`باقی‌مانده ${m(r)} است و در جای «${nm(N-1)}» قرار دارد؛ پس باقی‌مانده‌ی واقعی ${m(R1)} می‌شود.`,'',a2,String(D),{rows:fs.rows,k:N,hi:{row:fs.rows.length-1,from:Math.max(Math.min(...ks),N-String(r).length),to:Math.max(...ks)}}))}
+  let t=`<b>جواب: ${m(q)}</b>`;
+  if(r>0)t+=`<br>باقی‌مانده: ${m(R1)}`;else t+=dp?'<br>باقی‌مانده صفر است. 🎉':' 🎉';
+  F.push(mk(t,'',a2,String(D),fsn));
+ }
+ return F;
+}
+const MODS=[{name:'تقسیم عدد اعشاری بر عدد طبیعی',cls:'c1',ex:[{a:'7.52',d:'4'},{a:'42.5',d:'5'},{a:'6.18',d:'6'},{a:'7.5',d:'4'}]}];
+const LV=[[
+ {d:[2,9],qp:[1],q:[11,99],rem:0,nz:1,n:'سطح ۱: ساده'},
+ {d:[2,9],qp:[1,2],q:[11,999],rem:.4,pd:[1,2],nr:[101,999],n:'سطح ۲: متوسط'},
+ {d:[11,25],qp:[1,2],q:[11,999],rem:.5,pd:[1,2],nr:[1001,9999],n:'سطح ۳: چالشی'}
+]];
+function mkp(a,d,dp,a2,D,sm){const items=[],r=sm[sm.length-1].A.r;sm.forEach((s,i)=>{items.push({t:'q',i});if(s.A.qd>0)items.push({t:'r',i})});const R1=r>0?fmt(r,decs(a2)):'',R2=r>0?fmt(r,decs(a2)+dp):'';if(R2)items.push({t:'R'});return{a,d,dp,a2,D,sm,items,R1,R2,E:sm.map(s=>s.A.qd).join('')}}
+function gen(mi,li){
+ const c=LV[0][li];
+ for(let i=0;i<8000;i++){
+  const di=rnd(...c.d);
+  if(Math.random()<c.rem){const n=rnd(...c.nr),a=fmt(n,pick(c.pd));if(n%10==0||!a.includes('.'))continue;const sm=sim(a,di);if(sm[sm.length-1].A.r>0)return mkp(a,String(di),0,a,di,sm);continue}
+  const qi=rnd(...c.q);if(qi%10==0)continue;
+  const a=fmt(di*qi,pick(c.qp));if(!a.includes('.'))continue;
+  const sm=sim(a,di);if(sm[sm.length-1].A.r!=0)continue;
+  if(c.nz&&sm.some(x=>x.A.qd==0))continue;
+  return mkp(a,String(di),0,a,di,sm);
+ }
+ return mkp('7.52','4',0,'7.52',4,sim('7.52',4));
+}
+const LVN=(m,l)=>LV[m][l].n_||LV[m][l].n;
+const app=document.getElementById('app');
+let stack=[],st={},cur='home';
+function fit(){document.querySelectorAll('.dv').forEach(el=>{
+ const P=el.parentElement,W=P.clientWidth-8,H=P.clientHeight-24;let ref=null;
+ if(cur==='lesson'&&st.fr){const f=st.fr[st.si];let g=f;for(const x of st.fr)if(x.ex==f.ex)g=x;ref=dvHTML(board(g.A,g.snap,{minRows:g.FR}),g.Dd,quot(g.A,g.E,g.snap.k))}
+ else if(cur==='quiz'&&st.p&&st.p.sm&&(st.p.dp==0||st.stage==1)){const p=st.p,l=p.sm[p.sm.length-1],f=l.B||l.A;ref=dvHTML(board(p.a2,{rows:f.rows,k:p.sm.length,hi:null},{minRows:f.rows.length}),p.D,quot(p.a2,p.E,p.sm.length))}
+ const t=document.createElement('div');t.style.cssText='position:absolute;visibility:hidden;width:max-content;left:0;top:0';t.innerHTML=ref||el.outerHTML;P.appendChild(t);const r=t.firstChild;
+ let fs=34;r.style.fontSize=fs+'px';
+ for(let i=0;i<4;i++){const b=r.getBoundingClientRect(),k=Math.min(W/b.width,H>40?H/b.height:9);if(k>=1)break;fs=Math.max(8,Math.floor(fs*k*.96));r.style.fontSize=fs+'px'}
+ el.style.fontSize=fs+'px';t.remove()})}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,400);
+function nav(v,extra){stack.push({v:cur,st:{...st}});Object.assign(st,extra||{});cur=v;draw()}
+function backBtn(){const p=stack.pop();if(!p)return;st=p.st;cur=p.v;draw()}
+const bb=()=>stack.length?`<button class="back" onclick="backBtn()">→ بازگشت</button>`:'';
+const newQ=(mi,li)=>({mi,li,p:gen(mi,li),stage:0,pi:0,tries:0,hint:false,msg:''});
+function draw(){drawX();document.body.classList.toggle('fx',cur==='lesson'||(cur==='quiz'&&st.k<5));fit()}
+function drawX(){
+ if(cur==='home'){
+  app.innerHTML=`<div class="card hero"><div class="big">۷/۵۲ ÷ ۴</div><h1>تقسیم عدد اعشاری بر عدد طبیعی</h1><div><span class="tag">ریاضی ششم</span><span class="tag">فصل سوم</span></div><p>اول آموزش مرحله‌به‌مرحله، بعد تمرین</p><p class="dots">طراح: سارا اقدامی مقدم</p></div>
+  <div class="card menu"><button class="c1" onclick="nav('lesson',{mi:0,si:0,fr:MODS[0].ex.flatMap((e,i)=>frames(e,i+1))})">شروع آموزش ◀</button></div>`;
+ }else if(cur==='lesson'){
+  const M=MODS[st.mi],f=st.fr[st.si],last=st.si==st.fr.length-1;
+  const BD=board(f.A,f.snap,{minRows:f.FR}),Q=quot(f.A,f.E,f.snap.k,f.pop);
+  app.innerHTML=`<div class="scr">${bb()}<div class="card"><h2>آموزش: ${M.name}</h2><div class="dots">مرحله ${fa(st.si+1)} از ${fa(st.fr.length)}</div>
+  <div class="stage">${dvHTML(BD,f.Dd,Q)}</div><div class="step">${f.t}<div>${f.t2}</div></div>
+  <div class="row"><button ${st.si?'':'disabled'} onclick="st.si--;draw()">قبلی</button>
+  ${last?`<button class="c2" onclick="nav('levels',{})">شروع تمرین ✏️</button>`:`<button class="c1" onclick="st.si++;draw()">ادامه ◀</button>`}</div></div></div>`;
+ }else if(cur==='levels'){
+  app.innerHTML=`${bb()}<div class="card lv"><h2>تمرین: ${MODS[st.mi].name}</h2><p>از ساده شروع کن:</p>
+  ${LV[st.mi].map((l,i)=>`<button class="${MODS[st.mi].cls}" onclick="nav('quiz',{...newQ(st.mi,${i}),k:0,sc:0})">${LVN(st.mi,i)}</button>`).join('')}</div>`;
+ }else if(cur==='quiz'){
+  if(st.k>=5){
+   app.innerHTML=`${bb()}<div class="card hero"><h1>${st.sc>=4?'🏆 عالی بود!':st.sc>=3?'👏 خوب بود!':'💪 دوباره تلاش کن!'}</h1><p>امتیاز تو: ${m(st.sc+' / 5')}</p>
+   <div class="row"><button class="c1" onclick="nav('quiz',{...newQ(st.mi,st.li),k:0,sc:0})">تمرین دوباره</button>
+   ${st.li<2?`<button class="c2" onclick="nav('quiz',{...newQ(st.mi,st.li+1),k:0,sc:0})">سطح بعدی ◀</button>`:''}</div></div>`;return;}
+  const p=st.p,s1=p.dp==0||st.stage==1,it=p.items[st.pi],fin=!it,lastS=p.sm[p.sm.length-1],lf=lastS.B||lastS.A,Pw=Math.pow(10,p.dp);
+  let body,tx='',ctl='<input class="w" id="ans" inputmode="decimal" autocomplete="off"><button class="c2" onclick="chk()">بررسی</button><button class="c1" onclick="hint()">کمکم کن</button>';
+  if(!s1){
+   body=dvHTML(board(p.a,{rows:[],k:-1,hi:null}),p.d,'');tx=`<p>ممیز مقسوم‌علیه را حذف کن: هر دو عدد را در ${m(Math.pow(10,p.dp))} ضرب کن و بنویس.</p>
+   <div class="row"><span>مقسوم جدید:</span><input class="w" id="i1" inputmode="decimal"><span>مقسوم‌علیه جدید:</span><input class="w" id="i2" inputmode="decimal"></div>`;
+   ctl='<button class="c2" onclick="chk()">بررسی</button><button class="c1" onclick="hint()">کمکم کن</button>';
+  }else{
+   let S,k,ho=false,ask;
+   if(fin||it.t=='R'){const f=lf;S={rows:f.rows,k:p.sm.length,hi:null};k=S.k;if(fin){ctl=`<button class="c2" onclick="st.k++;Object.assign(st,newQ(st.mi,st.li));draw()">${st.k==4?'پایان':'سؤال بعد ◀'}</button>`;ask='';}else ask=p.dp>0?`تقسیم تمام شد. باقی‌مانده‌ی این تقسیم ${m(p.R1)} است، اما چون هر دو عدد را در ${m(Pw)} ضرب کردیم، باید آن را بر ${m(Pw)} تقسیم کنی. <b>باقی‌مانده‌ی واقعی چند است؟</b>`:`تقسیم تمام شد. آخرین باقی‌مانده ${m(lastS.A.r)} در جای رقم آخر مقسوم است. <b>باقی‌مانده‌ی واقعی را به شکل عدد اعشاری بنویس.</b>`;}
+   else if(it.t=='q'){S=p.sm[it.i].A;k=it.i;ask='عدد هایلایت‌شده را بر '+fa(p.D)+' تقسیم کن. رقم خارج‌قسمت چیست؟ (اگر نمی‌شود، صفر)';}
+   else{S=p.sm[it.i].B;k=it.i+1;ho=true;ask='خارج‌قسمت را در مقسوم‌علیه ضرب کردیم (جاهای خالی صفر). حاصل منها را کامل بنویس (مثلاً ۰۲۵).';}
+   body=dvHTML(board(p.a2,S,{hideRem:ho,minRows:lf.rows.length}),p.D,quot(p.a2,p.E,k));tx=ask;
+  }
+  app.innerHTML=`<div class="scr">${bb()}<div class="card"><div class="dots">${LVN(st.mi,st.li)} — سؤال ${fa(st.k+1)} از ${fa(5)}</div>
+  <div class="q-big">${m(p.a+' ÷ '+p.d)}</div><div class="stage">${body}</div><div class="step">${tx}</div>
+  <div id="fb" class="step">${st.msg||''}</div><div class="row" id="btns">${ctl}</div></div></div>`;
+  const an=document.getElementById('ans');if(an&&!fin)an.focus();
+ }
+}
+const norm=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\/٫,،]/g,'.').trim();
+const fb=h=>document.getElementById('fb').innerHTML=h;
+function chk(){
+ const p=st.p;
+ if(p.dp>0&&st.stage==0){
+  const v1=norm(document.getElementById('i1').value),v2=norm(document.getElementById('i2').value);
+  if(v1===''||v2===''||isNaN(+v1)||isNaN(+v2)){fb('<span class="no-t">هر دو عدد را بنویس (ممیز را با / بزن).</span>');return}
+  if(+v1==+p.a2&&+v2==p.D){st.stage=1;st.msg='<span class="ok-t">✅ آفرین! حالا تقسیم را مرحله‌به‌مرحله انجام بده.</span>';draw();st.msg=''}
+  else{st.tries++;fb('<span class="no-t">❌ دقت کن: ممیز را به‌اندازه‌ی رقم‌های اعشار مقسوم‌علیه به راست ببر.</span>')}
+  return;
+ }
+ const it=p.items[st.pi],v=norm(document.getElementById('ans').value);
+ if(v===''||isNaN(+v)){fb('<span class="no-t">یک عدد بنویس.</span>');return}
+ if(it.t=='R'){if(+v==+p.R2){st.pi++;if(!st.tries&&!st.hint)st.sc++;st.msg=`<span class="ok-t">✅ درست است! جواب: خارج‌قسمت ${m(qs(p.E,p.a2))} و باقی‌مانده‌ی واقعی ${m(p.R2)}</span>`;draw();st.msg=''}else{st.tries++;fb('<span class="no-t">❌ به جای رقم دقت کن: اگر رقم آخر مقسوم دهم است، باقی‌مانده هم دهم است.</span>')}return}
+ const A=p.sm[it.i].A,want=it.t=='q'?A.qd:p.sm[it.i].B.Rs;
+ if(+v==want){
+  st.pi++;st.msg='<span class="ok-t">✅ درست است!</span>';
+  if(st.pi>=p.items.length){if(!st.tries&&!st.hint)st.sc++;st.msg=`<span class="ok-t">✅ تقسیم تمام شد! جواب: ${m(qs(p.E,p.a2))}</span>`}
+  draw();st.msg='';
+ }else{st.tries++;fb(it.t=='q'?'<span class="no-t">❌ دوباره فکر کن: عدد هایلایت را بر مقسوم‌علیه تقسیم کن.</span>':'<span class="no-t">❌ عدد بالا را منهای عدد زیرش کن (همه‌ی رقم‌ها).</span>')}
+}
+const Pw0=p=>Math.pow(10,p.dp);
+function hint(){
+ const p=st.p;st.hint=true;
+ if(p.dp>0&&st.stage==0){fb(`${m(p.a+' × '+Math.pow(10,p.dp)+' = '+p.a2)}<br>${m(p.d+' × '+Math.pow(10,p.dp)+' = '+p.D)}`);return}
+ const it=p.items[st.pi];if(!it)return;if(it.t=='R'){fb('باقی‌مانده را در جای رقم آخر مقسوم بنویس: '+m(p.R2));return}const A=p.sm[it.i].A;
+ fb(it.t=='q'?(A.qd==0?`${m(A.cur)} از ${m(p.D)} کوچک‌تر است؛ پس ${m(0)}.`:m(A.cur+' ÷ '+p.D+' = '+A.qd)):m(p.sm[it.i].B.Tstr+' − '+p.sm[it.i].B.Ps+' = '+p.sm[it.i].B.Rstr));
+}
+draw();
+</script>
+</body>
+</html>
+
